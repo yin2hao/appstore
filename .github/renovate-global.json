@@ -1,5 +1,6 @@
 {
   "requireConfig": "required",
+  "exitCodeForErrors": true,
   "allowShellExecutorForPostUpgradeCommands": false,
   "allowedCommands": [
     "^node \\.github/scripts/renovate/post-upgrade\\.mjs$"

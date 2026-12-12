@@ -54,6 +54,7 @@ test('运行时配置保留 Mylibs 的标题大小写，并排除源 Compose 提
     path.join(import.meta.dirname, '../prepare-runtime-config.mjs'), '--root', root, '--output', output,
   ]);
   const config = JSON.parse(readFileSync(output, 'utf8'));
+  assert.equal(config.exitCodeForErrors, true);
   const source = 'apps/Mylibs/1.13.1-1/docker-compose.yml';
   assert.deepEqual(config.includePaths, [source]);
   assert.ok(config.excludeCommitPaths.includes(source));
