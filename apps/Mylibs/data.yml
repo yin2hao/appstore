@@ -6,7 +6,7 @@ tags:
 title: "Mylibs"
 description: "面向个人视频、小说与漫画的自托管加密备份系统。"
 additionalProperties:
-  key: videobackup-next
+  key: Mylibs
   name: "Mylibs"
   tags:
     - Tool
@@ -30,6 +30,6 @@ additionalProperties:
   limit: 0
   architectures:
     - amd64
-  website: https://github.com/yin2hao-Myvideos/Myvideos-TS
-  github: https://github.com/yin2hao-Myvideos/Myvideos-TS
-  document: "https://github.com/yin2hao-Myvideos/Myvideos-TS#readme"
+  website: https://github.com/yin2hao-Mylibs/Mylibs
+  github: https://github.com/yin2hao-Mylibs/Mylibs
+  document: "https://github.com/yin2hao-Mylibs/Mylibs#readme"
