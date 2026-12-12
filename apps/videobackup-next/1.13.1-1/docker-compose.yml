@@ -12,6 +12,8 @@ services:
   frontend:
     image: yin2hao/videobackup-frontend:1.13.0
     container_name: ${CONTAINER_NAME}
+    environment:
+      BACKEND_UPSTREAM: "${CONTAINER_NAME}-backend:8080"
     restart: always
     networks:
       - 1panel-network
