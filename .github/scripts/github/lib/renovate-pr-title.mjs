@@ -1,14 +1,15 @@
-const currentComposePattern = /^apps\/([^/]+)\/([^/]+)\/docker-compose\.yml$/u;
+import { SOURCE_COMPOSE_PATTERN, parseReleaseDirectoryName } from '../../renovate/lib/compose-release.mjs';
 
 export function findRenovateComposePath(files) {
-  const candidates = files.filter((file) => currentComposePattern.test(file.filename));
+  const candidates = files.filter((file) => SOURCE_COMPOSE_PATTERN.test(file.filename));
   const added = candidates.filter((file) => file.status === 'added');
   if (added.length !== 1) {
     throw new Error(`Renovate PR 必须且只能新增一个目标 Compose，实际为 ${added.length} 个`);
   }
 
   const targetComposePath = added[0].filename;
-  const [, application, release] = currentComposePattern.exec(targetComposePath);
+  const [, application, release] = SOURCE_COMPOSE_PATTERN.exec(targetComposePath);
+  parseReleaseDirectoryName(release);
   const targetDirectory = `apps/${application}/${release}/`;
   const invalidFiles = files.filter(
     (file) => file.status !== 'added' || !file.filename.startsWith(targetDirectory)
@@ -32,7 +33,7 @@ export function buildRenovatePrTitle({ application, release }) {
 
 export function validateRenovatePrTitle({ pullRequest, changedFiles }) {
   const composePath = findRenovateComposePath(changedFiles);
-  const match = currentComposePattern.exec(composePath);
+  const match = SOURCE_COMPOSE_PATTERN.exec(composePath);
   const [, application, release] = match;
   const expectedTitle = buildRenovatePrTitle({ application, release });
   if (pullRequest.title !== expectedTitle) {

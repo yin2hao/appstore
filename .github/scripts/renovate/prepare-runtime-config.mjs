@@ -88,6 +88,7 @@ function buildNativeTitleRule({ application, composePath, primaryService, primar
     semanticCommits: 'enabled',
     semanticCommitType: 'chore',
     semanticCommitScope: 'deps',
+    commitMessageLowerCase: 'never',
     commitMessageAction: 'update',
     // 同一应用使用固定 slug 合并；分组标题直接继承包含目标编排版本的 groupName。
     groupName: `${application} tag to v${targetRelease}`,

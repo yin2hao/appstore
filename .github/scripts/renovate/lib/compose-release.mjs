@@ -5,7 +5,11 @@ import { promises as fs } from 'node:fs';
 import YAML from '../../vendor/yaml.mjs';
 
 const CONTROL_FILE_PATTERN = /^\.renovate\/current\/[^/]+\.json$/;
-const SOURCE_COMPOSE_PATTERN = /^apps\/([a-z0-9][a-z0-9-]*)\/([^/]+)\/docker-compose\.yml$/;
+const APPLICATION_NAME = '[A-Za-z0-9][A-Za-z0-9-]*';
+const APPLICATION_PATTERN = new RegExp(`^${APPLICATION_NAME}$`, 'u');
+export const SOURCE_COMPOSE_PATTERN = new RegExp(
+  String.raw`^apps/(${APPLICATION_NAME})/([^/]+)/docker-compose\.yml$`, 'u'
+);
 const WINDOWS_DEVICE_NAME = /^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i;
 const DOCKER_TAG = /^[A-Za-z0-9_][A-Za-z0-9_.-]{0,127}$/;
 
@@ -156,6 +160,9 @@ export async function discoverCurrentComposeFiles(rootDirectory) {
     for (const release of await listDirectories(applicationDirectory)) {
       const composePath = path.join(applicationDirectory, release, 'docker-compose.yml');
       if (!(await statOrNull(composePath))) continue;
+      if (!APPLICATION_PATTERN.test(application)) {
+        throw new Error(`应用名称无效: ${application}`);
+      }
 
       const repositoryPath = toPosix(path.join('apps', application, release, 'docker-compose.yml'));
       const compose = parseCompose(await fs.readFile(composePath, 'utf8'), repositoryPath);
@@ -357,7 +364,7 @@ export function validateCurrentManifest(manifest) {
     throw new Error(`不支持的 current manifest schemaVersion: ${manifest.schemaVersion}`);
   }
 
-  if (!/^[a-z0-9][a-z0-9-]*$/u.test(manifest.application || '')) {
+  if (typeof manifest.application !== 'string' || !APPLICATION_PATTERN.test(manifest.application)) {
     throw new Error(`current manifest application 无效: ${manifest.application}`);
   }
 
