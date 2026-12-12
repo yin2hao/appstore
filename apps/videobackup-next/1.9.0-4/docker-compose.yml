@@ -13,6 +13,9 @@ services:
     image: yin2hao/videobackup-frontend:1.9.3
     container_name: ${CONTAINER_NAME}
     restart: always
+    environment:
+      BACKEND_UPSTREAM: ${CONTAINER_NAME}-backend:8080
+      NGINX_ENVSUBST_FILTER: BACKEND_UPSTREAM
     networks:
       - 1panel-network
     ports:
@@ -21,6 +24,7 @@ services:
       - backend
     volumes:
       - ./frontend.env:/usr/share/nginx/html/frontend.env:ro
+      - ./nginx.conf.template:/etc/nginx/templates/default.conf.template:ro
     labels:
       createdBy: Apps
 networks:
