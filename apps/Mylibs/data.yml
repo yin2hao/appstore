@@ -1,13 +1,13 @@
-name: "VideoBackup Next"
+name: "Mylibs"
 tags:
   - Tool
   - Storage
   - Media
-title: "VideoBackup Next"
+title: "Mylibs"
 description: "面向个人视频、小说与漫画的自托管加密备份系统。"
 additionalProperties:
   key: videobackup-next
-  name: "VideoBackup Next"
+  name: "Mylibs"
   tags:
     - Tool
     - Storage
