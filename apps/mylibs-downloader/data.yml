@@ -1,0 +1,33 @@
+name: "Mylibs Downloader"
+tags:
+  - Tool
+  - Media
+title: "Mylibs Downloader"
+description: "Mylibs 漫画云下载节点，支持加密上传和实时进度。"
+additionalProperties:
+  key: mylibs-downloader
+  name: "Mylibs Downloader"
+  tags:
+    - Tool
+    - Media
+  shortDescZh: "Mylibs 漫画云下载节点，支持加密上传和实时进度。"
+  shortDescEn: "Cloud download node for Mylibs comics with encrypted uploads and live progress."
+  description:
+    en: "Cloud download node for Mylibs comics with encrypted uploads and live progress."
+    es-es: "Cloud download node for Mylibs comics with encrypted uploads and live progress."
+    ja: "Cloud download node for Mylibs comics with encrypted uploads and live progress."
+    ms: "Cloud download node for Mylibs comics with encrypted uploads and live progress."
+    pt-br: "Cloud download node for Mylibs comics with encrypted uploads and live progress."
+    ru: "Cloud download node for Mylibs comics with encrypted uploads and live progress."
+    ko: "Cloud download node for Mylibs comics with encrypted uploads and live progress."
+    zh-Hant: "Mylibs 漫畫雲端下載節點，支援加密上傳和即時進度。"
+    zh: "Mylibs 漫画云下载节点，支持加密上传和实时进度。"
+    tr: "Cloud download node for Mylibs comics with encrypted uploads and live progress."
+  type: tool
+  crossVersionUpdate: true
+  limit: 0
+  architectures:
+    - amd64
+  website: https://hub.docker.com/r/yin2hao/mylibs-downloader
+  github: https://github.com/yin2hao-Mylibs/Mylibs-Online-JM-downloader
+  document: "https://github.com/yin2hao-Mylibs/Mylibs-Online-JM-downloader#readme"
