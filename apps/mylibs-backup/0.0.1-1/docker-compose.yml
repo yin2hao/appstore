@@ -1,0 +1,18 @@
+services:
+  mylibs-backup:
+    image: yin2hao/mylibs-backup:0.0.1
+    container_name: ${CONTAINER_NAME}
+    restart: always
+    networks:
+      - 1panel-network
+    ports:
+      - ${HOST_IP}:${PANEL_APP_PORT_HTTP}:8091
+    environment:
+      BACKUP_KEY: "${BACKUP_KEY}"
+    volumes:
+      - ./data:/data
+    labels:
+      createdBy: Apps
+networks:
+  1panel-network:
+    external: true

@@ -1,0 +1,35 @@
+name: "Mylibs Backup"
+tags:
+  - Tool
+  - Storage
+  - Media
+title: "Mylibs Backup"
+description: "将 Mylibs 的视频、小说和漫画增量备份到另一个对象存储。"
+additionalProperties:
+  key: mylibs-backup
+  name: "Mylibs Backup"
+  tags:
+    - Tool
+    - Storage
+    - Media
+  shortDescZh: "将 Mylibs 的视频、小说和漫画增量备份到另一个对象存储。"
+  shortDescEn: "Incremental backups of Mylibs videos, novels and comics to another object store."
+  description:
+    en: "Incremental backups of Mylibs videos, novels and comics to another object store."
+    es-es: "Incremental backups of Mylibs videos, novels and comics to another object store."
+    ja: "Incremental backups of Mylibs videos, novels and comics to another object store."
+    ms: "Incremental backups of Mylibs videos, novels and comics to another object store."
+    pt-br: "Incremental backups of Mylibs videos, novels and comics to another object store."
+    ru: "Incremental backups of Mylibs videos, novels and comics to another object store."
+    ko: "Incremental backups of Mylibs videos, novels and comics to another object store."
+    zh-Hant: "將 Mylibs 的影片、小說和漫畫增量備份到另一個物件儲存空間。"
+    zh: "将 Mylibs 的视频、小说和漫画增量备份到另一个对象存储。"
+    tr: "Incremental backups of Mylibs videos, novels and comics to another object store."
+  type: tool
+  crossVersionUpdate: true
+  limit: 0
+  architectures:
+    - amd64
+  website: https://hub.docker.com/r/yin2hao/mylibs-backup
+  github: https://github.com/yin2hao-Mylibs/Mylibs-Online-Backup
+  document: "https://github.com/yin2hao-Mylibs/Mylibs-Online-Backup#readme"

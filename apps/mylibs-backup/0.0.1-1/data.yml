@@ -1,0 +1,40 @@
+additionalProperties:
+  formFields:
+    - default: 8091
+      envKey: PANEL_APP_PORT_HTTP
+      labelEn: "HTTP Port"
+      labelZh: "HTTP 端口"
+      label:
+        en: "HTTP Port"
+        es-es: "Puerto HTTP"
+        ja: "HTTP ポート"
+        ms: "Port HTTP"
+        pt-br: "Porta HTTP"
+        ru: "HTTP-порт"
+        ko: "HTTP 포트"
+        zh-Hant: "HTTP 埠"
+        zh: "HTTP 端口"
+        tr: "HTTP Bağlantı Noktası"
+      required: true
+      rule: paramPort
+      type: number
+    - default: ""
+      envKey: BACKUP_KEY
+      labelEn: "Authorization key"
+      labelZh: "授权密钥"
+      label:
+        en: "Authorization key"
+        es-es: "Authorization key"
+        ja: "Authorization key"
+        ms: "Authorization key"
+        pt-br: "Authorization key"
+        ru: "Authorization key"
+        ko: "Authorization key"
+        zh-Hant: "授權金鑰"
+        zh: "授权密钥"
+        tr: "Authorization key"
+      required: true
+      type: password
+      description:
+        en: "Paste the key generated on the Mylibs Storage backup page. The service reads it only on first startup."
+        zh: "请粘贴超级管理员在 Mylibs「存储备份」页面生成的密钥。服务仅在首次启动时读取此项。"
