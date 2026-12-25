@@ -1,0 +1,184 @@
+additionalProperties:
+  formFields:
+    - default: ""
+      envKey: MYLIBS_SERVER
+      labelEn: "Mylibs Site URL"
+      labelZh: "Mylibs 站点地址"
+      label:
+        en: "Mylibs Site URL"
+        es-es: "Mylibs Site URL"
+        ja: "Mylibs Site URL"
+        ms: "Mylibs Site URL"
+        pt-br: "Mylibs Site URL"
+        ru: "Mylibs Site URL"
+        ko: "Mylibs Site URL"
+        zh-Hant: "Mylibs 網站位址"
+        zh: "Mylibs 站点地址"
+        tr: "Mylibs Site URL"
+      required: true
+      type: text
+      description:
+        en: "Use an HTTPS URL reachable from this node, such as https://library.example.com. Enable WebSocket forwarding on the reverse proxy."
+        zh: "填写节点可访问的 HTTPS 地址，例如 https://library.example.com。反向代理需支持 WebSocket。"
+    - default: default
+      envKey: DOWNLOAD_NODE_ID
+      labelEn: "Node ID"
+      labelZh: "节点标识"
+      label:
+        en: "Node ID"
+        es-es: "Node ID"
+        ja: "Node ID"
+        ms: "Node ID"
+        pt-br: "Node ID"
+        ru: "Node ID"
+        ko: "Node ID"
+        zh-Hant: "節點識別碼"
+        zh: "节点标识"
+        tr: "Node ID"
+      required: true
+      type: text
+      description:
+        en: "Match DOWNLOAD_NODE_ID on the backend. Use 1 to 64 letters, digits, underscores or hyphens."
+        zh: "与后端的 DOWNLOAD_NODE_ID 一致。可用 1 至 64 个英文字母、数字、下划线或连字符。"
+    - default: ""
+      envKey: DOWNLOAD_NODE_TOKEN
+      labelEn: "Node Token"
+      labelZh: "节点连接令牌"
+      label:
+        en: "Node Token"
+        es-es: "Node Token"
+        ja: "Node Token"
+        ms: "Node Token"
+        pt-br: "Node Token"
+        ru: "Node Token"
+        ko: "Node Token"
+        zh-Hant: "節點連線權杖"
+        zh: "节点连接令牌"
+        tr: "Node Token"
+      required: true
+      type: password
+      description:
+        en: "Enter DOWNLOAD_NODE_TOKEN from the backend. Use at least 32 characters. Keep the signing key on the backend."
+        zh: "填写后端的 DOWNLOAD_NODE_TOKEN，至少 32 个字符。请勿填写签名密钥。"
+    - default: ""
+      envKey: JM_ADMIN_PASSWORD
+      labelEn: "JM Admin Password"
+      labelZh: "JM 管理密码"
+      label:
+        en: "JM Admin Password"
+        es-es: "JM Admin Password"
+        ja: "JM Admin Password"
+        ms: "JM Admin Password"
+        pt-br: "JM Admin Password"
+        ru: "JM Admin Password"
+        ko: "JM Admin Password"
+        zh-Hant: "JM 管理密碼"
+        zh: "JM 管理密码"
+        tr: "JM Admin Password"
+      required: true
+      type: password
+      description:
+        en: "Generate a separate random password for this JM instance. Use at least 32 characters for best security."
+        zh: "为本节点的 JM 下载器单独生成随机密码。建议使用至少 32 个字符。"
+    - default: ""
+      envKey: JM_SESSION_SECRET
+      labelEn: "JM Session Secret"
+      labelZh: "JM 会话密钥"
+      label:
+        en: "JM Session Secret"
+        es-es: "JM Session Secret"
+        ja: "JM Session Secret"
+        ms: "JM Session Secret"
+        pt-br: "JM Session Secret"
+        ru: "JM Session Secret"
+        ko: "JM Session Secret"
+        zh-Hant: "JM 工作階段金鑰"
+        zh: "JM 会话密钥"
+        tr: "JM Session Secret"
+      required: true
+      type: password
+      description:
+        en: "Generate a separate random value of at least 32 characters. Do not reuse the admin password or node token."
+        zh: "另生成一个随机值，建议使用至少 32 个字符。请勿复用管理密码或节点令牌。"
+    - default: api
+      envKey: JM_CLIENT_IMPL
+      labelEn: "JM Client Type"
+      labelZh: "JM 客户端类型"
+      label:
+        en: "JM Client Type"
+        es-es: "JM Client Type"
+        ja: "JM Client Type"
+        ms: "JM Client Type"
+        pt-br: "JM Client Type"
+        ru: "JM Client Type"
+        ko: "JM Client Type"
+        zh-Hant: "JM 用戶端類型"
+        zh: "JM 客户端类型"
+        tr: "JM Client Type"
+      required: true
+      type: select
+      values:
+        - label: API
+          value: api
+        - label: HTML
+          value: html
+    - default: ""
+      envKey: JM_DOMAINS
+      labelEn: "JM Custom Domains"
+      labelZh: "JM 自定义域名"
+      label:
+        en: "JM Custom Domains"
+        es-es: "JM Custom Domains"
+        ja: "JM Custom Domains"
+        ms: "JM Custom Domains"
+        pt-br: "JM Custom Domains"
+        ru: "JM Custom Domains"
+        ko: "JM Custom Domains"
+        zh-Hant: "JM 自訂網域"
+        zh: "JM 自定义域名"
+        tr: "JM Custom Domains"
+      required: false
+      type: text
+      description:
+        en: "Separate domains with commas. Leave blank to use the default domains."
+        zh: "用英文逗号分隔多个域名。留空使用默认域名。"
+    - default: ""
+      envKey: JM_PROXY
+      labelEn: "JM Proxy URL"
+      labelZh: "JM 代理地址"
+      label:
+        en: "JM Proxy URL"
+        es-es: "JM Proxy URL"
+        ja: "JM Proxy URL"
+        ms: "JM Proxy URL"
+        pt-br: "JM Proxy URL"
+        ru: "JM Proxy URL"
+        ko: "JM Proxy URL"
+        zh-Hant: "JM 代理位址"
+        zh: "JM 代理地址"
+        tr: "JM Proxy URL"
+      required: false
+      type: password
+      description:
+        en: "Enter a proxy URL reachable from the JM container. Leave blank for a direct connection."
+        zh: "填写 JM 容器可访问的代理地址。无需代理时留空。"
+    - default: ""
+      envKey: JM_COOKIES
+      labelEn: "JM Cookies"
+      labelZh: "JM Cookie"
+      label:
+        en: "JM Cookies"
+        es-es: "JM Cookies"
+        ja: "JM Cookies"
+        ms: "JM Cookies"
+        pt-br: "JM Cookies"
+        ru: "JM Cookies"
+        ko: "JM Cookies"
+        zh-Hant: "JM Cookie"
+        zh: "JM Cookie"
+        tr: "JM Cookies"
+      required: false
+      type: password
+      description:
+        en: "If needed, enter a cookie string or JSON object."
+        zh: "按需填写 Cookie 字符串或 JSON 对象。"
