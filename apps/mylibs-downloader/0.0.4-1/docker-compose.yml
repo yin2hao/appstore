@@ -1,0 +1,43 @@
+services:
+  mylibs-downloader:
+    image: yin2hao/mylibs-downloader:0.0.4
+    container_name: ${CONTAINER_NAME}
+    restart: always
+    networks:
+      - 1panel-network
+    environment:
+      MYLIBS_SERVER: ${MYLIBS_SERVER}
+      DOWNLOAD_NODE_ID: ${DOWNLOAD_NODE_ID}
+      DOWNLOAD_NODE_TOKEN: ${DOWNLOAD_NODE_TOKEN}
+      JM_URL: http://${CONTAINER_NAME}-jm:8000
+      JM_ADMIN_PASSWORD: ${JM_ADMIN_PASSWORD}
+      JM_CLIENT_IMPL: ${JM_CLIENT_IMPL:-api}
+      JM_DOMAINS: ${JM_DOMAINS:-}
+      JM_PROXY: ${JM_PROXY:-}
+      JM_COOKIES: ${JM_COOKIES:-}
+    volumes:
+      - ./node-data:/data
+      - ./downloads:/downloads:ro
+    depends_on:
+      - jm
+    labels:
+      createdBy: Apps
+  jm:
+    image: c3ez/jm-downloader:latest@sha256:031a8a6a962ed714424c8371b5e42f6e3a8a06772174dc330115781ea01bebd6
+    container_name: ${CONTAINER_NAME}-jm
+    restart: always
+    networks:
+      - 1panel-network
+    environment:
+      JM_ADMIN_PASSWORD: ${JM_ADMIN_PASSWORD}
+      JM_SESSION_SECRET: ${JM_SESSION_SECRET}
+      JM_DATA_DIR: /app/data
+      JM_DOWNLOAD_DIR: /downloads
+    volumes:
+      - ./jm-data:/app/data
+      - ./downloads:/downloads
+    labels:
+      createdBy: Apps
+networks:
+  1panel-network:
+    external: true
