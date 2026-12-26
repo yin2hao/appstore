@@ -1,0 +1,37 @@
+services:
+  mylibs-downloader:
+    image: yin2hao/mylibs-downloader:0.0.6
+    container_name: ${CONTAINER_NAME}
+    restart: always
+    networks:
+      - 1panel-network
+    environment:
+      MYLIBS_SERVER: ${MYLIBS_SERVER}
+      DOWNLOAD_NODE_ID: ${DOWNLOAD_NODE_ID}
+      DOWNLOAD_NODE_TOKEN: ${DOWNLOAD_NODE_TOKEN}
+    volumes:
+      - ./node-data:/data
+      - ./downloads:/downloads:ro
+    depends_on:
+      - jm
+    labels:
+      createdBy: Apps
+  jm:
+    image: yin2hao/mylibs-jmcomic:2.7.17-2
+    container_name: ${CONTAINER_NAME}-jm
+    restart: always
+    networks:
+      - 1panel-network
+    environment:
+      JM_CLIENT_IMPL: ${JM_CLIENT_IMPL:-api}
+      JM_DOMAINS: ${JM_DOMAINS:-}
+      JM_PROXY: ${JM_PROXY:-}
+      JM_USERNAME: ${JM_USERNAME:-}
+      JM_PASSWORD: ${JM_PASSWORD:-}
+    volumes:
+      - ./downloads:/downloads
+    labels:
+      createdBy: Apps
+networks:
+  1panel-network:
+    external: true
