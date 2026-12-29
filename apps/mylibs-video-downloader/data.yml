@@ -1,0 +1,33 @@
+name: "Mylibs Video Downloader"
+tags:
+  - Tool
+  - Media
+title: "Mylibs Video Downloader"
+description: "Mylibs 视频 BT 云下载节点，编排独立 qBittorrent 与 VBK2 加密直传。"
+additionalProperties:
+  key: mylibs-video-downloader
+  name: "Mylibs Video Downloader"
+  tags:
+    - Tool
+    - Media
+  shortDescZh: "Mylibs 视频 BT 云下载节点，编排独立 qBittorrent 与 VBK2 加密直传。"
+  shortDescEn: "Cloud BitTorrent video download node for Mylibs with dedicated qBittorrent and encrypted VBK2 uploads."
+  description:
+    en: "Cloud BitTorrent video download node for Mylibs with dedicated qBittorrent and encrypted VBK2 uploads."
+    es-es: "Cloud BitTorrent video download node for Mylibs with dedicated qBittorrent and encrypted VBK2 uploads."
+    ja: "Cloud BitTorrent video download node for Mylibs with dedicated qBittorrent and encrypted VBK2 uploads."
+    ms: "Cloud BitTorrent video download node for Mylibs with dedicated qBittorrent and encrypted VBK2 uploads."
+    pt-br: "Cloud BitTorrent video download node for Mylibs with dedicated qBittorrent and encrypted VBK2 uploads."
+    ru: "Cloud BitTorrent video download node for Mylibs with dedicated qBittorrent and encrypted VBK2 uploads."
+    ko: "Cloud BitTorrent video download node for Mylibs with dedicated qBittorrent and encrypted VBK2 uploads."
+    zh-Hant: "Mylibs 影片 BT 雲端下載節點，編排獨立 qBittorrent 與 VBK2 加密直傳。"
+    zh: "Mylibs 视频 BT 云下载节点，编排独立 qBittorrent 与 VBK2 加密直传。"
+    tr: "Cloud BitTorrent video download node for Mylibs with dedicated qBittorrent and encrypted VBK2 uploads."
+  type: tool
+  crossVersionUpdate: true
+  limit: 0
+  architectures:
+    - amd64
+  website: https://hub.docker.com/r/yin2hao/mylibs-video-downloader
+  github: https://github.com/yin2hao-Mylibs/Mylibs-Online-Video-Downloader
+  document: "https://github.com/yin2hao-Mylibs/Mylibs-Online-Video-Downloader#readme"

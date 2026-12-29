@@ -1,0 +1,174 @@
+additionalProperties:
+  formFields:
+    - edit: true
+      default: ""
+      envKey: MYLIBS_SERVER
+      labelEn: "Mylibs Site URL"
+      labelZh: "Mylibs 站点地址"
+      label:
+        en: "Mylibs Site URL"
+        es-es: "Mylibs Site URL"
+        ja: "Mylibs Site URL"
+        ms: "Mylibs Site URL"
+        pt-br: "Mylibs Site URL"
+        ru: "Mylibs Site URL"
+        ko: "Mylibs Site URL"
+        zh-Hant: "Mylibs 網站位址"
+        zh: "Mylibs 站点地址"
+        tr: "Mylibs Site URL"
+      required: true
+      type: text
+      description:
+        en: "Use an HTTPS URL reachable from this node, such as https://library.example.com. Enable WebSocket forwarding on the reverse proxy."
+        zh: "填写节点可访问的 HTTPS 地址，例如 https://library.example.com。反向代理需支持 WebSocket。"
+    - edit: true
+      default: video-default
+      envKey: VIDEO_DOWNLOAD_NODE_ID
+      labelEn: "Node ID"
+      labelZh: "节点标识"
+      label:
+        en: "Node ID"
+        es-es: "Node ID"
+        ja: "Node ID"
+        ms: "Node ID"
+        pt-br: "Node ID"
+        ru: "Node ID"
+        ko: "Node ID"
+        zh-Hant: "節點識別碼"
+        zh: "节点标识"
+        tr: "Node ID"
+      required: true
+      type: text
+      description:
+        en: "Match VIDEO_DOWNLOAD_NODE_ID configured in Mylibs Admin Console."
+        zh: "与 Mylibs 管理控制台中的视频下载节点标识一致。"
+    - edit: true
+      default: ""
+      envKey: VIDEO_DOWNLOAD_NODE_TOKEN
+      labelEn: "Node Token"
+      labelZh: "节点连接令牌"
+      label:
+        en: "Node Token"
+        es-es: "Node Token"
+        ja: "Node Token"
+        ms: "Node Token"
+        pt-br: "Node Token"
+        ru: "Node Token"
+        ko: "Node Token"
+        zh-Hant: "節點連線權杖"
+        zh: "节点连接令牌"
+        tr: "Node Token"
+      required: true
+      type: password
+      description:
+        en: "Enter the connection token generated in Mylibs Admin Console (at least 32 characters)."
+        zh: "填写 Mylibs 管理控制台生成的视频节点连接令牌，至少 32 个字符。"
+    - edit: true
+      default: "6881"
+      envKey: TORRENTING_PORT
+      labelEn: "BitTorrent Port"
+      labelZh: "BT 监听端口"
+      label:
+        en: "BitTorrent Port"
+        es-es: "BitTorrent Port"
+        ja: "BitTorrent Port"
+        ms: "BitTorrent Port"
+        pt-br: "BitTorrent Port"
+        ru: "BitTorrent Port"
+        ko: "BitTorrent Port"
+        zh-Hant: "BT 監聽連接埠"
+        zh: "BT 监听端口"
+        tr: "BitTorrent Port"
+      required: true
+      type: number
+      rule: paramPort
+      description:
+        en: "TCP and UDP port used by qBittorrent for BitTorrent traffic."
+        zh: "qBittorrent 用于 BT 通信的 TCP 和 UDP 端口。"
+    - edit: true
+      default: admin
+      envKey: QBITTORRENT_USERNAME
+      labelEn: "qBittorrent Username"
+      labelZh: "qBittorrent 内部用户名"
+      label:
+        en: "qBittorrent Username"
+        es-es: "qBittorrent Username"
+        ja: "qBittorrent Username"
+        ms: "qBittorrent Username"
+        pt-br: "qBittorrent Username"
+        ru: "qBittorrent Username"
+        ko: "qBittorrent Username"
+        zh-Hant: "qBittorrent 內部使用者名稱"
+        zh: "qBittorrent 内部用户名"
+        tr: "qBittorrent Username"
+      required: true
+      type: text
+      description:
+        en: "Internal Web API username used only between the node and qBittorrent."
+        zh: "仅用于视频节点与 qBittorrent 容器内部通信的 Web API 用户名。"
+    - edit: true
+      default: ""
+      envKey: QBITTORRENT_PASSWORD
+      labelEn: "qBittorrent Password"
+      labelZh: "qBittorrent 内部密码"
+      label:
+        en: "qBittorrent Password"
+        es-es: "qBittorrent Password"
+        ja: "qBittorrent Password"
+        ms: "qBittorrent Password"
+        pt-br: "qBittorrent Password"
+        ru: "qBittorrent Password"
+        ko: "qBittorrent Password"
+        zh-Hant: "qBittorrent 內部密碼"
+        zh: "qBittorrent 内部密码"
+        tr: "qBittorrent Password"
+      required: false
+      type: password
+      description:
+        en: "Leave blank when internal subnet auth bypass is configured by init.sh."
+        zh: "使用 init.sh 配置内部子网免密访问时可留空。"
+    - edit: true
+      default: Asia/Shanghai
+      envKey: TZ
+      labelEn: "Time Zone"
+      labelZh: "时区"
+      label:
+        en: "Time Zone"
+        es-es: "Time Zone"
+        ja: "Time Zone"
+        ms: "Time Zone"
+        pt-br: "Time Zone"
+        ru: "Time Zone"
+        ko: "Time Zone"
+        zh-Hant: "時區"
+        zh: "时区"
+        tr: "Time Zone"
+      required: true
+      type: text
+    - edit: true
+      default: info
+      envKey: DOWNLOAD_LOG_LEVEL
+      labelEn: "Log Level"
+      labelZh: "日志级别"
+      label:
+        en: "Log Level"
+        es-es: "Log Level"
+        ja: "Log Level"
+        ms: "Log Level"
+        pt-br: "Log Level"
+        ru: "Log Level"
+        ko: "Log Level"
+        zh-Hant: "日誌級別"
+        zh: "日志级别"
+        tr: "Log Level"
+      required: true
+      type: select
+      values:
+        - label: info
+          value: info
+        - label: debug
+          value: debug
+        - label: warn
+          value: warn
+        - label: error
+          value: error

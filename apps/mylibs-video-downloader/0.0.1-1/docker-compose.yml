@@ -1,0 +1,47 @@
+services:
+  mylibs-video-downloader:
+    image: yin2hao/mylibs-video-downloader:0.0.1
+    container_name: ${CONTAINER_NAME}
+    restart: always
+    networks:
+      - 1panel-network
+    environment:
+      MYLIBS_SERVER: ${MYLIBS_SERVER}
+      VIDEO_DOWNLOAD_NODE_ID: ${VIDEO_DOWNLOAD_NODE_ID}
+      VIDEO_DOWNLOAD_NODE_TOKEN: ${VIDEO_DOWNLOAD_NODE_TOKEN}
+      QBITTORRENT_URL: http://${CONTAINER_NAME}-qbittorrent:8080
+      QBITTORRENT_USERNAME: ${QBITTORRENT_USERNAME:-admin}
+      QBITTORRENT_PASSWORD: ${QBITTORRENT_PASSWORD:-}
+      DOWNLOAD_LOG_LEVEL: ${DOWNLOAD_LOG_LEVEL:-info}
+      DATA_DIR: /data
+      DOWNLOAD_DIR: /downloads
+    volumes:
+      - ./node-data:/data
+      - ./downloads:/downloads
+    depends_on:
+      - qbittorrent
+    labels:
+      createdBy: Apps
+  qbittorrent:
+    image: lscr.io/linuxserver/qbittorrent:5.1.4-r0-ls428
+    container_name: ${CONTAINER_NAME}-qbittorrent
+    restart: always
+    networks:
+      - 1panel-network
+    environment:
+      PUID: "1000"
+      PGID: "1000"
+      TZ: ${TZ:-Asia/Shanghai}
+      WEBUI_PORT: "8080"
+      TORRENTING_PORT: ${TORRENTING_PORT:-6881}
+    ports:
+      - "${TORRENTING_PORT:-6881}:${TORRENTING_PORT:-6881}"
+      - "${TORRENTING_PORT:-6881}:${TORRENTING_PORT:-6881}/udp"
+    volumes:
+      - ./qbittorrent-config:/config
+      - ./downloads:/downloads
+    labels:
+      createdBy: Apps
+networks:
+  1panel-network:
+    external: true
